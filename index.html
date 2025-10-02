@@ -72,7 +72,7 @@
             border-top: 1px solid #CCCCCC;
         }
 
-        [id^="jump"] > h2 {
+        [id^="jump"] .max-width > h2 {
             color: #465338;
             margin: 0em 0 .2em;
         }
@@ -99,6 +99,18 @@
             padding-left: 2em;
             padding-right: 1em;
             padding-bottom: 2em;
+            transition: background 200ms ease;
+            border-radius: 10px;
+        }
+
+        .experience:hover .info h3, .experience:hover .info span {
+            color: #fff;
+        }
+
+        .experience:hover {
+            cursor: pointer;
+            background: #128E71;
+            color: #fff;
         }
 
         .experience .info h3 {
@@ -112,7 +124,7 @@
             background: #D9D9D9;
             position: absolute;
             border-radius: 100%;
-            top: 50%;
+            top: 30%;
             left: 1px;
         }
 
@@ -121,6 +133,7 @@
             text-align: center;
             padding: 1em;
             border-radius: 0px 10px 10px 10px;
+            background: #fff;
         }
 
         .experience .logo img {
@@ -191,16 +204,16 @@
             flex-wrap: wrap;
         }
 
-        .experience .title {
-            margin-bottom: 1em;
-        }
-
         .max-width {
             max-width: 800px;
             margin: 0 auto;
         }
 
         @media screen and (max-width: 639px) {
+            .experience .title {
+                margin-bottom: 1em;
+            }
+
             .hero .intro {
                 padding: 2em 1em 0;
             }
@@ -271,6 +284,10 @@
                 flex: 1;
                 align-items: center;
                 display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                flex-direction: column;
+                font-size: 1.2em;
             }
 
             .experience {
@@ -283,6 +300,31 @@
 
             .experience .info:before {
                 left: 40px;
+            }
+
+            [id^="jump"] {
+                padding: 10% 5%;
+                border-top: 1px solid #CCCCCC;
+            }
+
+            [id^="jump"] .max-width > h2 {
+                font-size: 2em;
+            }
+
+            [id^="jump"] .subtext {
+                font-size: 1.2em;
+            }
+
+            .experience .logo {
+                flex: 1;
+            }
+
+            .experience .info {
+                gap: 1em;
+            }
+
+            .skill {
+                font-size: 1.2em;
             }
         }
     </style>
@@ -379,14 +421,14 @@
                         return `<li>${accomplishment}</li>`
                     }).join(``)
                     response += `
-                        <div class="experience">
+                        <div class="experience" tabindex="0">
                             <div class="info">
                                 <div class="title">
                                     <h3>${experience.job}</h3>
                                     <span>${experience.yearStart}-${yearEnd}</span>
                                 </div>
                                 <div class="logo">
-                                    <img src="${experience.logo}" alt="${experience.name}">
+                                    <img src="${experience.logo}" alt="${experience.name} logo">
                                 </div>
                             </div>
                             <div class="accomplishments">
@@ -412,7 +454,19 @@
                 let response = ``
                 for (const education of database.educations) {
                     response += `
-                        <div>${education.qualification}</div>
+
+                        <div class="education" tabindex="0">
+                            <div class="info">
+                                <div class="title">
+                                    <h3>${education.qualification}</h3>
+                                    <span>${education.yearStart}-${education.yearEnd}</span>
+                                </div>
+                                <div class="logo">
+                                    <img src="${education.logo}" alt="${education.name} logo">
+                                </div>
+                            </div>
+                        </div>
+
                     `
                 }
                 return response
@@ -525,11 +579,25 @@
             ],
             educations: [
                 {
-                    logo: 'gear4music.jpg',
-                    name: 'University',
+                    logo: 'uclan.jpg',
+                    name: 'University of Central Lancashire',
                     qualification: '2:1 Web and Multimedia',
                     yearStart: 2020,
                     yearEnd: 2021,
+                },
+                {
+                    logo: 'college.jpg',
+                    name: 'Burnley College',
+                    qualification: 'A, B AVCE ICT',
+                    yearStart: 2004,
+                    yearEnd: 2006,
+                },
+                {
+                    logo: 'ivy-bank-high-school.jpeg',
+                    name: 'Ivy Bank Business and Enterprise College',
+                    qualification: 'GCSEs',
+                    yearStart: 1999,
+                    yearEnd: 2004,
                 },
             ]
         }
@@ -549,17 +617,17 @@
         const openClass = 'open'
         for (const infoEl of infoEls) {
             infoEl.addEventListener('click', (event) => {
-                for (const infoEl2 of infoEls) {
-                    if (infoEl2 === infoEl) {
-                        continue;
-                    }
-                    infoEl2.classList.remove(openClass)
+            for (const infoEl2 of infoEls) {
+                if (infoEl2 === infoEl) {
+                    continue;
                 }
-                infoEl.classList.toggle(openClass)
-                if (infoEl.classList.contains(openClass)) {
-                    window.scrollTo(0, infoEl.offsetTop)
-                }
-            })
+                infoEl2.classList.remove(openClass)
+            }
+            infoEl.classList.toggle(openClass)
+            if (infoEl.classList.contains(openClass)) {
+                window.scrollTo(0, infoEl.offsetTop)
+            }
+        })
         }
 
         // To Top button
